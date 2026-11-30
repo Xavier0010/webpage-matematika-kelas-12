@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catatan Matematika: Regresi, Transformasi, Peluang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Newsreader:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--grid:#dde5f2;--ink:#1b2a4a;--soft:#53607c;--card:#ffffff;--line:#c9d4e8;--mark:#ffe36b;--pen:#c93c34;--blue:#2457d6;--fbg:#eef3ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101626;--grid:#1b2540;--ink:#e8edf9;--soft:#9aa7c4;--card:#172038;--line:#2b3a60;--mark:#6b5a10;--pen:#ff8a80;--blue:#8fb0ff;--fbg:#1c2848;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101626;--grid:#1b2540;--ink:#e8edf9;--soft:#9aa7c4;--card:#172038;--line:#2b3a60;--mark:#6b5a10;--pen:#ff8a80;--blue:#8fb0ff;--fbg:#1c2848;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:18px/1.65 Newsreader,Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3,.tab{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+h1{font-size:clamp(34px,7vw,54px);line-height:1.05;margin:20px 0 10px;font-weight:800;letter-spacing:-.02em}
+h1 span{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.sub{color:var(--soft);margin:0 0 26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{flex:1 1 200px;text-align:center;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer;line-height:1.3}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+section[hidden]{display:none}
+h2{font-size:30px;margin:0 0 14px;font-weight:800}
+h3{font-size:20px;margin:28px 0 8px}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:16px 20px;margin:0 0 14px}
+.f{background:var(--fbg);border-left:5px solid var(--blue);padding:10px 16px;margin:10px 0;border-radius:0 6px 6px 0;overflow-x:auto;font-size:19px}
+.f small{display:block;color:var(--soft);font-size:15px}
+.ex{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:16px 20px;margin:12px 0}
+.ex b.q{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+details{margin-top:10px}
+summary{cursor:pointer;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;color:var(--pen)}
+.sol{border-top:1.5px dashed var(--line);margin-top:8px;padding-top:6px}
+.ans{color:var(--pen);font-weight:600}
+table{border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid var(--line);padding:3px 12px;text-align:center}
+.tw{overflow-x:auto}
+footer{margin-top:40px;color:var(--soft);font-size:15px}
+ul{padding-left:22px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1><span>Matematika Kelas 12</span></h1>
+<p class="sub">Tiga materi, masing-masing berisi konsep, rumus, dua contoh soal, dan pembahasannya.<br>Disusun oleh: <b>Amadeus Xavier Enoch - XII SIJA 1</b></p>
+</header>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="a">Statistika Regresi</button>
+<button class="tab" role="tab" aria-selected="false" data-t="b">Transformasi Fungsi</button>
+<button class="tab" role="tab" aria-selected="false" data-t="c">Pencacahan dan Peluang Majemuk</button>
+</div>
+
+<section id="a">
+<h2>Statistika Regresi</h2>
+<div class="box">Regresi linear sederhana dipakai untuk melihat hubungan antara dua variabel dan membuat prediksi. Variabel <b>x</b> (bebas) memengaruhi variabel <b>y</b> (terikat). Hasilnya berupa garis lurus yang paling dekat dengan semua titik data, sehingga kita bisa menebak nilai y untuk x yang belum diamati.</div>
+<h3>Rumus</h3>
+<div class="f">ŷ = a + bx<small>Persamaan garis regresi.</small></div>
+<div class="f">b = (nΣxy − ΣxΣy) / (nΣx² − (Σx)²)<small>Variabel b merupakan kemiringan, perubahan y setiap x naik 1.</small></div>
+<div class="f">a = ȳ − b·x̄<small>Variabel a merupakan nilai y saat x = 0; x̄ dan ȳ adalah rata-rata.</small></div>
+
+<h3>Contoh soal</h3>
+<div class="ex"><b class="q">Soal 1.</b> Data (x, y): (1, 3), (2, 5), (3, 6), (4, 10). Tentukan persamaan regresi linearnya, lalu prediksi y untuk x = 5.
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<div class="tw"><table><tr><th>x</th><th>y</th><th>xy</th><th>x²</th></tr><tr><td>1</td><td>3</td><td>3</td><td>1</td></tr><tr><td>2</td><td>5</td><td>10</td><td>4</td></tr><tr><td>3</td><td>6</td><td>18</td><td>9</td></tr><tr><td>4</td><td>10</td><td>40</td><td>16</td></tr><tr><th>10</th><th>24</th><th>71</th><th>30</th></tr></table></div>
+<p>n = 4, Σx = 10, Σy = 24, Σxy = 71, Σx² = 30.</p>
+<p>b = (4·71 − 10·24) / (4·30 − 10²) = (284 − 240) / 20 = 2,2</p>
+<p>x̄ = 10/4 = 2,5 dan ȳ = 24/4 = 6, maka a = 6 − 2,2·2,5 = 0,5</p>
+<p>Persamaan: <span class="ans">ŷ = 0,5 + 2,2x</span></p>
+<p>Untuk x = 5: ŷ = 0,5 + 2,2·5 = <span class="ans">11,5</span></p>
+</div></details></div>
+
+<div class="ex"><b class="q">Soal 2.</b> Lama belajar (jam) dan nilai ulangan lima siswa: (1, 55), (2, 60), (3, 70), (4, 75), (5, 85). Tentukan persamaan regresi dan perkirakan nilai siswa yang belajar 6 jam.
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<p>n = 5, Σx = 15, Σy = 345, Σxy = 55 + 120 + 210 + 300 + 425 = 1.110, Σx² = 1 + 4 + 9 + 16 + 25 = 55.</p>
+<p>b = (5·1.110 − 15·345) / (5·55 − 15²) = (5.550 − 5.175) / 50 = 7,5</p>
+<p>x̄ = 3 dan ȳ = 69, maka a = 69 − 7,5·3 = 46,5</p>
+<p>Persamaan: <span class="ans">ŷ = 46,5 + 7,5x</span></p>
+<p>Untuk x = 6: ŷ = 46,5 + 45 = <span class="ans">91,5</span>. Artinya, setiap tambahan 1 jam belajar menaikkan perkiraan nilai sebesar 7,5 poin.</p>
+</div></details></div>
+</section>
+
+<section id="b" hidden>
+<h2>Transformasi Fungsi</h2>
+<div class="box">Transformasi fungsi mengubah posisi atau bentuk grafik y = f(x) dengan cara menggeser (translasi), mencerminkan (refleksi), atau memperbesar/memperkecil (dilatasi). Setiap transformasi menghasilkan fungsi baru yang disebut bayangan.</div>
+<h3>Rumus</h3>
+<div class="f">Translasi (a, b): f(x) = (x - a)² + b<small>Pergeseran sumbu horizontal: Kiri, maka a negatif. Kanan, maka a positif.</small><small>Pergeseran sumbu vertikal: Bawah, maka b negatif. Atas, maka b positif.</small></div>
+<div class="f">Refleksi terhadap sumbu x: y = −f(x)<small>Maka, y akan menjadi negatif.</small></div>
+<div class="f">Refleksi terhadap sumbu y: y = f(-x)<small>Maka, x akan menjadi negatif.</small></div>
+<div class="f">Dilatasi pusat O(0, 0) faktor k: (x, y) → (kx, ky)<small>Dalam fungsi dinyatakan sebagai: y/k = f(x/k)</small></div>
+
+<h3>Contoh soal</h3>
+<div class="ex"><b class="q">Soal 1.</b> Tentukan bayangan fungsi y = x² − 2x + 3 oleh translasi (2, −1).
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<p>Untuk translasi (a, b) = (2, −1) gunakan y − b = f(x − a), jadi y + 1 = f(x − 2).</p>
+<p>y + 1 = (x − 2)² − 2(x − 2) + 3</p>
+<p>y + 1 = x² − 4x + 4 − 2x + 4 + 3 = x² − 6x + 11</p>
+<p><span class="ans">y = x² − 6x + 10</span></p>
+</div></details></div>
+
+<div class="ex"><b class="q">Soal 2.</b> Garis y = 2x + 3 direfleksikan terhadap sumbu y, lalu didilatasi dengan pusat O faktor 2. Tentukan bayangan akhirnya.
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<p><b>Langkah 1, refleksi terhadap sumbu y:</b> ganti x dengan −x, sehingga y = 2(−x) + 3 = −2x + 3.</p>
+<p><b>Langkah 2, dilatasi faktor 2:</b> titik (x, y) menjadi (x′, y′) = (2x, 2y), sehingga x = x′/2 dan y = y′/2.</p>
+<p>y′/2 = −2(x′/2) + 3 ⟹ y′/2 = −x′ + 3 ⟹ y′ = −2x′ + 6</p>
+<p>Bayangan akhir: <span class="ans">y = −2x + 6</span></p>
+</div></details></div>
+</section>
+
+<section id="c" hidden>
+<h2>Kaidah Pencacahan dan Peluang Kejadian Majemuk</h2>
+<div class="box">Kaidah pencacahan membantu menghitung banyaknya cara suatu kejadian terjadi tanpa mendaftar satu per satu. Peluang kejadian majemuk membahas peluang gabungan dua kejadian: kejadian A atau B (gabungan) dan A dan B (irisan). Peluang suatu kejadian dihitung dari banyak hasil yang diinginkan dibagi seluruh hasil yang mungkin.</div>
+<h3>Rumus</h3>
+<div class="f">Aturan perkalian: n₁ × n₂ × … × nₖ<small>Dipakai jika ada beberapa tahap yang dilakukan berurutan.</small></div>
+<div class="f">Permutasi: ₙPᵣ = n! / (n − r)!<small>Urutan diperhatikan.</small></div>
+<div class="f">Kombinasi: ₙCᵣ = n! / (r!(n − r)!)<small>Urutan tidak diperhatikan.</small></div>
+<div class="f">P(A) = n(A) / n(S)<small>Peluang kejadian A.</small></div>
+<div class="f">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)<small>Jika A dan B saling lepas, P(A ∩ B) = 0.</small></div>
+<div class="f">P(A ∩ B) = P(A) × P(B)<small>Jika A dan B saling bebas.</small></div>
+
+<h3>Contoh soal</h3>
+<div class="ex"><b class="q">Soal 1.</b> Dari angka 1, 2, 3, 4, 5 akan disusun bilangan genap yang terdiri dari 3 angka berbeda. Berapa banyak bilangan yang dapat dibentuk?
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<p>Ada tiga tempat: ratusan, puluhan, satuan. Kita isi dari syarat yang paling ketat, yaitu satuan.</p>
+<p>Satuan harus genap: angka 2 atau 4, jadi <b>2 cara</b>.</p>
+<p>Ratusan: sisa angka dikurangi yang dipakai di satuan, jadi 5 − 1 = <b>4 cara</b>.</p>
+<p>Puluhan: sisa 5 − 2 = <b>3 cara</b>.</p>
+<p>Banyak bilangan = 2 × 4 × 3 = <span class="ans">24 bilangan</span></p>
+</div></details></div>
+
+<div class="ex"><b class="q">Soal 2.</b> Sebuah dadu dilempar satu kali. Tentukan peluang muncul mata dadu genap atau lebih dari 4.
+<details open><summary>Lihat pembahasan</summary><div class="sol">
+<p>S = {1, 2, 3, 4, 5, 6}, n(S) = 6.</p>
+<p>A (genap) = {2, 4, 6}, maka P(A) = 3/6.</p>
+<p>B (lebih dari 4) = {5, 6}, maka P(B) = 2/6.</p>
+<p>A ∩ B = {6}, maka P(A ∩ B) = 1/6. Kedua kejadian tidak saling lepas karena sama-sama memuat angka 6.</p>
+<p>P(A ∪ B) = 3/6 + 2/6 − 1/6 = 4/6 = <span class="ans">2/3</span></p>
+<p>Pengecekan: gabungannya {2, 4, 5, 6}, yaitu 4 dari 6 hasil. Hasilnya cocok.</p>
+</div></details></div>
+</section>
+</div>
+<script>
+(function(){
+var tabs=document.querySelectorAll('.tab');
+function show(id){
+  tabs.forEach(function(t){t.setAttribute('aria-selected',String(t.dataset.t===id))});
+  ['a','b','c'].forEach(function(k){document.getElementById(k).hidden=(k!==id)});
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.t);try{history.replaceState(null,'','#'+t.dataset.t)}catch(e){}})});
+var h=location.hash.replace('#','');if(['a','b','c'].indexOf(h)>-1)show(h);
+})();
+</script>
+</body>
+</html>
